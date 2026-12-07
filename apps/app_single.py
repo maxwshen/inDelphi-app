@@ -16,7 +16,7 @@ from dash.dependencies import Input, Output, State
 import plotly.graph_objs as go
 import flask
 import plotly
-from flask_caching import Cache
+from local_cache import cache
 
 import inDelphi
 import generalStats
@@ -37,13 +37,6 @@ except FileExistsError:
 else:
   subprocess.check_output('rm -rf user-csvs/*', shell = True)
 
-# Set up flask caching
-CACHE_CONFIG = {
-  'CACHE_TYPE': 'redis',
-  'CACHE_REDIS_URL': os.environ.get('REDIS_URL', 'localhost:6379')
-}
-cache = Cache()
-cache.init_app(app.server, config = CACHE_CONFIG)
 cache_timeout = 300
 
 # Remove these plotly modebar buttons to limit interactivity

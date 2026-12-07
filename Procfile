@@ -1,2 +1,1 @@
-web: gunicorn index:app.server
-worker: python worker.py
+web: gunicorn --workers 1 index:app.server
